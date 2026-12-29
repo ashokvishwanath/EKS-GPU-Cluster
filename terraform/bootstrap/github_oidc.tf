@@ -108,7 +108,7 @@ data "aws_iam_policy_document" "apply_iam" {
     condition {
       test     = "StringEquals"
       variable = "iam:PassedToService"
-      values   = ["eks.amazonaws.com"]
+      values   = ["eks.amazonaws.com", "ec2.amazonaws.com"]
     }
   }
 }
