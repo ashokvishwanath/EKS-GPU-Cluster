@@ -1,0 +1,13 @@
+# Accepted for a short-lived learning cluster. Review before production use.
+
+# State bucket uses SSE-S3 rather than a paid customer-managed KMS key.
+AWS-0132
+# EKS already encrypts Kubernetes data with an AWS-owned key.
+AWS-0039
+# GitHub-hosted runners need the public endpoint; IAM gates every request.
+AWS-0040
+AWS-0041
+# Nodes need outbound access for container images and models.
+AWS-0104
+# Ollama and vLLM write caches to the container file system.
+KSV-0014
