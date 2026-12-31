@@ -19,7 +19,7 @@ variable "cluster_name" {
 variable "gpu_instance_types" {
   description = "Instance types the GPU node pool may launch."
   type        = list(string)
-  default     = ["g4dn.xlarge"]
+  default     = ["g4dn.xlarge", "g4dn.2xlarge", "g5.xlarge"]
 }
 
 variable "max_gpus" {
