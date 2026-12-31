@@ -73,8 +73,8 @@ jobs:
       - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
-          aws-region: ap-south-1
+          aws-region: us-east-1
       - name: Plan platform
-        run: ./scripts/plan-summary.sh platform
+        run: ./scripts/plan-summary.sh platform us-east-1
       - name: Plan GPU layer
-        run: ./scripts/plan-summary.sh gpu
+        run: ./scripts/plan-summary.sh gpu us-east-1

@@ -1,5 +1,4 @@
 name: Model server
-
 on:
   workflow_dispatch:
     inputs:
@@ -8,15 +7,28 @@ on:
         required: true
         type: choice
         options: [stop, ollama, vllm]
-
+      region:
+        description: AWS region the cluster is running in
+        required: true
+        type: choice
+        default: us-east-1
+        options:
+          - us-east-1
+          - us-east-2
+          - us-west-2
+          - eu-west-1
+          - eu-central-1
+          - ap-south-1
+          - ap-southeast-1
+          - ap-northeast-1
 permissions:
   contents: read
   id-token: write
-
 concurrency:
   group: production
   cancel-in-progress: false
-
+env:
+  REGION: ${{ inputs.region }}
 jobs:
   run:
     if: github.ref == 'refs/heads/main'
@@ -26,12 +38,12 @@ jobs:
     env:
       ACTION: ${{ inputs.action }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273da90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ vars.AWS_APPLY_ROLE_ARN }}
-          aws-region: ap-south-1
-      - run: aws eks update-kubeconfig --name eks-gpu-lab
+          aws-region: ${{ env.REGION }}
+      - run: aws eks update-kubeconfig --name eks-gpu-lab --region "$REGION"
       - run: ./scripts/model.sh "$ACTION"

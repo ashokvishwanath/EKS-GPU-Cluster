@@ -7,7 +7,7 @@ variable "account_id" {
 variable "region" {
   description = "AWS region of the cluster."
   type        = string
-  default     = "ap-south-1"
+  default     = "us-east-1"
 }
 
 variable "cluster_name" {

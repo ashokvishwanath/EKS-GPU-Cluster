@@ -1,14 +1,8 @@
 terraform {
   required_version = ">= 1.11.0"
-
-  backend "s3" {
-    bucket       = "eks-gpu-tfstate-787178085143-ap-south-1"
-    key          = "gpu/terraform.tfstate"
-    region       = "ap-south-1"
-    encrypt      = true
-    use_lockfile = true
-  }
-
+  # Backend config (bucket, key, region) is supplied at init time via
+  # -backend-config flags so this stack can be deployed to any region.
+  backend "s3" {}
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -33,7 +27,6 @@ data "aws_eks_cluster" "this" {
 provider "kubernetes" {
   host                   = data.aws_eks_cluster.this.endpoint
   cluster_ca_certificate = base64decode(data.aws_eks_cluster.this.certificate_authority[0].data)
-
   # Fetches a fresh token per run, so nothing sensitive is stored in state.
   exec {
     api_version = "client.authentication.k8s.io/v1beta1"

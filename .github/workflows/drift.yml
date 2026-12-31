@@ -1,23 +1,35 @@
 name: Drift check
-
 on:
   workflow_dispatch:
-
+    inputs:
+      region:
+        description: AWS region to check for drift
+        required: true
+        type: choice
+        default: us-east-1
+        options:
+          - us-east-1
+          - us-east-2
+          - us-west-2
+          - eu-west-1
+          - eu-central-1
+          - ap-south-1
+          - ap-southeast-1
+          - ap-northeast-1
 permissions:
   contents: read
   id-token: write
-
 env:
   TF_IN_AUTOMATION: "true"
   TF_INPUT: "false"
-
+  REGION: ${{ inputs.region || 'us-east-1' }}
 jobs:
   drift:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273da90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
@@ -27,6 +39,6 @@ jobs:
       - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
-          aws-region: ap-south-1
-      - run: ./scripts/plan-summary.sh platform --fail-on-changes
-      - run: ./scripts/plan-summary.sh gpu --fail-on-changes
+          aws-region: ${{ env.REGION }}
+      - run: ./scripts/plan-summary.sh platform "$REGION" --fail-on-changes
+      - run: ./scripts/plan-summary.sh gpu "$REGION" --fail-on-changes

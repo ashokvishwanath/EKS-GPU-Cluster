@@ -1,14 +1,8 @@
 terraform {
   required_version = ">= 1.11.0"
-
-  backend "s3" {
-    bucket       = "eks-gpu-tfstate-787178085143-ap-south-1"
-    key          = "platform/terraform.tfstate"
-    region       = "ap-south-1"
-    encrypt      = true
-    use_lockfile = true
-  }
-
+  # Backend config (bucket, key, region) is supplied at init time via
+  # -backend-config flags so this stack can be deployed to any region.
+  backend "s3" {}
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -20,7 +14,6 @@ terraform {
 provider "aws" {
   region              = var.region
   allowed_account_ids = [var.account_id]
-
   default_tags {
     tags = {
       Project   = "eks-gpu-cluster"

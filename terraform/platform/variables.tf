@@ -7,7 +7,7 @@ variable "account_id" {
 variable "region" {
   description = "AWS region for the cluster."
   type        = string
-  default     = "ap-south-1"
+  default     = "us-east-1"
 }
 
 variable "cluster_name" {
@@ -34,9 +34,9 @@ variable "vpc_cidr" {
 }
 
 variable "azs" {
-  description = "Availability zones. All three offer g4dn.xlarge."
+  description = "Availability zones. Defaults to the first three AZs in the selected region."
   type        = list(string)
-  default     = ["ap-south-1a", "ap-south-1b", "ap-south-1c"]
+  default     = ["us-east-1a", "us-east-1b", "us-east-1c"]
 }
 
 variable "admin_user_name" {
