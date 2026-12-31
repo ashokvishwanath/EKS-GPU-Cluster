@@ -57,8 +57,11 @@ jobs:
             aws eks update-kubeconfig --name eks-gpu-lab --region "$REGION"
             kubectl delete deployment --all -n llm --ignore-not-found --wait
             terraform -chdir=terraform/gpu init -lockfile=readonly \
+              -backend-config="bucket=eks-gpu-tfstate-787178085143-ap-south-1" \
               -backend-config="region=ap-south-1" \
-              -backend-config="key=gpu/$REGION/terraform.tfstate"
+              -backend-config="key=gpu/$REGION/terraform.tfstate" \
+              -backend-config="encrypt=true" \
+              -backend-config="use_lockfile=true"
             terraform -chdir=terraform/gpu destroy -auto-approve -lock-timeout=5m
             kubectl wait --for=delete node -l karpenter.sh/nodepool=gpu --timeout=15m
           elif grep -q ResourceNotFoundException <<<"$out"; then
@@ -72,6 +75,9 @@ jobs:
           TF_VAR_region: ${{ env.REGION }}
         run: |
           terraform -chdir=terraform/platform init -lockfile=readonly \
+            -backend-config="bucket=eks-gpu-tfstate-787178085143-ap-south-1" \
             -backend-config="region=ap-south-1" \
-            -backend-config="key=platform/$REGION/terraform.tfstate"
+            -backend-config="key=platform/$REGION/terraform.tfstate" \
+            -backend-config="encrypt=true" \
+            -backend-config="use_lockfile=true"
           terraform -chdir=terraform/platform destroy -auto-approve -lock-timeout=5m
