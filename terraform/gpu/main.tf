@@ -29,7 +29,8 @@ resource "kubernetes_manifest" "gpu_node_pool" {
             {
               key      = "karpenter.sh/capacity-type"
               operator = "In"
-              values   = ["on-demand"]
+              # Spot is tried first (cheaper); on-demand is the fallback.
+              values   = ["spot", "on-demand"]
             },
             {
               key      = "kubernetes.io/arch"
