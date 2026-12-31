@@ -36,6 +36,13 @@ resource "kubernetes_manifest" "gpu_node_pool" {
               operator = "In"
               values   = ["amd64"]
             },
+            # Declares the workload label as a known requirement so Karpenter
+            # can match pods that use nodeSelector: workload: gpu.
+            {
+              key      = "workload"
+              operator = "In"
+              values   = ["gpu"]
+            },
           ]
 
           # Keeps non-GPU pods from holding an expensive node open.
