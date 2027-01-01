@@ -50,7 +50,7 @@ echo "--- Inference ---"
 reply=$(curl -sS --fail --retry 10 --retry-delay 2 --retry-connrefused --max-time 180 \
   "http://127.0.0.1:$port/v1/chat/completions" \
   -H 'Content-Type: application/json' \
-  -d '{"model":"tinyllama","max_tokens":64,"messages":[{"role":"user","content":"What is a GPU? Answer in one sentence."}]}' |
+  -d '{"model":"llama3.1:8b","max_tokens":64,"messages":[{"role":"user","content":"What is a GPU? Answer in one sentence."}]}' |
   jq -er '.choices[0].message.content | select(length > 0)')
 echo "$reply"
 

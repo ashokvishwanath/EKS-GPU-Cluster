@@ -42,7 +42,7 @@ spec:
               set -e
               ollama serve &
               until ollama list >/dev/null 2>&1; do sleep 1; done
-              ollama pull tinyllama
+              ollama pull llama3.1:8b
           resources:
             requests: { cpu: 500m, memory: 1Gi }
             limits: { memory: 4Gi }
