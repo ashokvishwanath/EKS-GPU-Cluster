@@ -84,3 +84,23 @@ spec:
     app: ollama
   ports:
     - { name: http, port: 11434, targetPort: http }
+---
+# Public NLB — restricted to your IP only.
+# Update the load-balancer-source-ranges annotation if your IP changes.
+apiVersion: v1
+kind: Service
+metadata:
+  name: ollama-public
+  namespace: llm
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-type: "external"
+    service.beta.kubernetes.io/aws-load-balancer-scheme: "internet-facing"
+    service.beta.kubernetes.io/aws-load-balancer-nlb-target-type: "ip"
+spec:
+  type: LoadBalancer
+  selector:
+    app: ollama
+  ports:
+    - { name: http, port: 11434, targetPort: http, protocol: TCP }
+  loadBalancerSourceRanges:
+    - "223.185.129.60/32"

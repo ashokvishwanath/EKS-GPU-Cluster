@@ -92,7 +92,7 @@ resource "kubernetes_resource_quota_v1" "gpu" {
   spec {
     hard = {
       "requests.nvidia.com/gpu" = tostring(var.max_gpus)
-      "services.loadbalancers"  = "0"
+      "services.loadbalancers"  = "1"
     }
   }
 }
